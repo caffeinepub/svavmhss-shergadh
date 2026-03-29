@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Navy #0B2D55 → oklch(0.26 0.07 252) */
+    --navy: 0.26 0.07 252;
+    --navy-foreground: 0.98 0 0;
+
+    /* Cream #F3E4CC → oklch(0.91 0.04 75) */
+    --cream: 0.91 0.04 75;
+    --cream-foreground: 0.18 0.02 252;
+
+    /* Saffron/Orange #C8642D → oklch(0.58 0.15 44) */
+    --saffron: 0.58 0.15 44;
+    --saffron-foreground: 0.98 0 0;
+
+    /* Background = cream */
+    --background: 0.91 0.04 75;
+    --foreground: 0.16 0.02 252;
+
+    /* Cards = white */
+    --card: 0.99 0 0;
+    --card-foreground: 0.16 0.02 252;
+
+    --popover: 0.99 0 0;
+    --popover-foreground: 0.16 0.02 252;
+
+    /* Primary = navy */
+    --primary: 0.26 0.07 252;
+    --primary-foreground: 0.98 0 0;
+
+    /* Secondary = cream */
+    --secondary: 0.91 0.04 75;
+    --secondary-foreground: 0.26 0.07 252;
+
+    /* Muted */
+    --muted: 0.95 0.01 75;
+    --muted-foreground: 0.48 0.01 252;
+
+    /* Accent = saffron */
+    --accent: 0.58 0.15 44;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.82 0.03 75;
+    --input: 0.85 0.02 75;
+    --ring: 0.58 0.15 44;
+
+    --chart-1: 0.58 0.15 44;
+    --chart-2: 0.26 0.07 252;
+    --chart-3: 0.55 0.12 160;
+    --chart-4: 0.7 0.14 85;
+    --chart-5: 0.65 0.18 30;
+
+    --sidebar: 0.26 0.07 252;
+    --sidebar-foreground: 0.98 0 0;
+    --sidebar-primary: 0.58 0.15 44;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.32 0.07 252;
+    --sidebar-accent-foreground: 0.98 0 0;
+    --sidebar-border: 0.35 0.05 252;
+    --sidebar-ring: 0.58 0.15 44;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Noto Sans Devanagari", sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .hindi {
+    font-family: "Noto Sans Devanagari", sans-serif;
+  }
+
+  .nav-link {
+    @apply px-4 py-2 text-sm font-medium text-white/90 hover:text-white transition-colors rounded-full hover:bg-white/10;
+  }
+
+  .nav-link.active {
+    @apply bg-saffron text-white;
+  }
+
+  .section-heading {
+    @apply text-2xl md:text-3xl font-bold text-navy hindi;
+  }
+
+  .ornament-divider {
+    @apply flex items-center gap-3 my-4;
+  }
+
+  .ornament-divider::before,
+  .ornament-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: oklch(0.58 0.15 44 / 0.4);
+  }
+}
